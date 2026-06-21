@@ -1,0 +1,128 @@
+<!DOCTYPE html>
+<html lang="kk">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Үйлену тойы — Құттықтау</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,600;1,400&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="welcome-overlay" id="welcomeOverlay">
+    <div class="welcome-content">
+      <p class="welcome-subtitle">Жар-жар!</p>
+      <h2 class="welcome-title">Мерейлім &amp; Ернұр</h2>
+      <p class="welcome-song">Махаббат Жыры</p>
+      <button class="welcome-btn" id="welcomeBtn" type="button">Кіру</button>
+    </div>
+  </div>
+
+  <div class="petals" aria-hidden="true"></div>
+
+  <header class="hero" id="home">
+    <div class="hero-overlay"></div>
+    <div class="hero-content">
+      <p class="hero-subtitle fade-in">Жар-жар!</p>
+      <h1 class="hero-title fade-in delay-1">Үйлену тойы</h1>
+      <div class="names fade-in delay-2">
+        <span class="name">Мерейлім</span>
+        <span class="ampersand">&</span>
+        <span class="name">Ернұр</span>
+      </div>
+      <p class="hero-date fade-in delay-3">Бақытты отбасыңыздың басталуы</p>
+      <a href="#congrats" class="scroll-btn fade-in delay-4" aria-label="Төменге өту">
+        <span></span>
+      </a>
+    </div>
+  </header>
+
+  <main>
+    <section class="section congrats" id="congrats">
+      <div class="container">
+        <div class="ornament">✦</div>
+        <h2 class="section-title">Құттықтау сөз</h2>
+        <div class="card message-card">
+          <p class="greeting">Қымбатты мерейлім, қымбатты Ернұр!</p>
+          <p>
+            Бүгін сендер үшін ерекше күн — екі жүрек бір отбасы болуға уәде берген күн.
+            Қызым, сен біздің мерейіміз, мақтанышымыз әрқашан боласың.
+            Ернұр, біз сені отбасымыздың бір бөлігі ретінде қуана қарсы аламыз.
+          </p>
+          <p>
+            Үйлеріңде махаббат, береке, бейбітшілік әрқашан орнасын.
+            Бір-бirinizdi түсiнiп, құрmetтеп, қолдап отырыңыздар.
+            Бірге өткерген әр күн — бақыт, әр жыл — жаңа мереке болсын!
+          </p>
+          <p class="signature">Махаббатпен,<br>Отбасыңыз</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section wishes" id="wishes">
+      <div class="container">
+        <h2 class="section-title">Тілегіміз</h2>
+        <div class="wishes-grid">
+          <div class="wish-card">
+            <div class="wish-icon">💛</div>
+            <h3>Махаббат</h3>
+            <p>Жүректеріңде махаббат әрқашан жарқылдап, жылдар өткен сайын нығая берсін.</p>
+          </div>
+          <div class="wish-card">
+            <div class="wish-icon">🏠</div>
+            <h3>Береке</h3>
+            <p>Үйлеріңде береке, ырыс, денсаулық мол болсын, ата-ана батаңыз орындалсын.</p>
+          </div>
+          <div class="wish-card">
+            <div class="wish-icon">🤝</div>
+            <h3>Бірлік</h3>
+            <p>Қиындықта да, қуанышта да бірге болыңыздар — бақыт сонда ғана толық болады.</p>
+          </div>
+          <div class="wish-card">
+            <div class="wish-icon">✨</div>
+            <h3>Бақыт</h3>
+            <p>Армандарыңыз орындалып, өміріңіз гүлдеп, ұзақ ырысқа батыл болsin!</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section poem" id="poem">
+      <div class="container">
+        <div class="poem-box">
+          <div class="ornament">❦</div>
+          <blockquote>
+            <p>Мерейлім — мақтанышым,</p>
+            <p>Ернұр — отбасының жаңа кірpишi.</p>
+            <p>Бірге болсаңдар — бақыт,</p>
+            <p>Бірге жүрсеңдер — мереке.</p>
+          </blockquote>
+          <p class="poem-footer">Жар-жар! Үйлену тойларыңыз құтты болсын!</p>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <p class="footer-text">Мерейлім &amp; Ернұр</p>
+    <p class="footer-sub">Бақытты отбасы болыңыздар 💐</p>
+  </footer>
+
+  <div id="youtube-player" class="youtube-player" aria-hidden="true"></div>
+
+  <div class="music-player" id="musicPlayer">
+    <button class="music-toggle" id="musicToggle" type="button" aria-label="Музыканы қосу">
+      <span class="music-icon music-icon-play" aria-hidden="true">♪</span>
+      <span class="music-icon music-icon-pause" aria-hidden="true">❚❚</span>
+    </button>
+    <div class="music-info">
+      <p class="music-title">Махаббат Жыры</p>
+      <p class="music-artist">Nurzhan Kermenbayev, Saltanat Bakayeva</p>
+    </div>
+  </div>
+
+  <script src="https://www.youtube.com/iframe_api"></script>
+  <script src="js/main.js"></script>
+</body>
+</html>

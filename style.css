@@ -1,0 +1,582 @@
+*,
+*::before,
+*::after {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  --gold: #c9a962;
+  --gold-light: #e8d5a3;
+  --gold-dark: #9a7b3c;
+  --rose: #f5e6e0;
+  --rose-deep: #d4a59a;
+  --cream: #faf7f2;
+  --text: #3d3229;
+  --text-light: #6b5d52;
+  --white: #ffffff;
+  --shadow: rgba(61, 50, 41, 0.12);
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 300;
+  color: var(--text);
+  background: var(--cream);
+  line-height: 1.7;
+  overflow-x: hidden;
+}
+
+/* Petals animation */
+.petals {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 1000;
+  overflow: hidden;
+}
+
+.petal {
+  position: absolute;
+  top: -20px;
+  width: 12px;
+  height: 12px;
+  background: var(--rose-deep);
+  border-radius: 50% 0 50% 50%;
+  opacity: 0.6;
+  animation: fall linear infinite;
+}
+
+@keyframes fall {
+  0% {
+    transform: translateY(-20px) rotate(0deg);
+    opacity: 0.7;
+  }
+  100% {
+    transform: translateY(100vh) rotate(720deg);
+    opacity: 0;
+  }
+}
+
+/* Hero */
+.hero {
+  position: relative;
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  background:
+    linear-gradient(135deg, rgba(61, 50, 41, 0.55) 0%, rgba(201, 169, 98, 0.35) 100%),
+    url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80') center/cover no-repeat;
+  color: var(--white);
+}
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  background: radial-gradient(ellipse at center, transparent 0%, rgba(61, 50, 41, 0.3) 100%);
+}
+
+.hero-content {
+  position: relative;
+  z-index: 1;
+  padding: 2rem;
+  max-width: 800px;
+}
+
+.hero-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  letter-spacing: 0.4em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 1rem;
+}
+
+.hero-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.8rem, 8vw, 5rem);
+  font-weight: 400;
+  letter-spacing: 0.08em;
+  margin-bottom: 1.5rem;
+  text-shadow: 0 2px 20px rgba(0, 0, 0, 0.3);
+}
+
+.names {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 1.2rem;
+  flex-wrap: wrap;
+  margin-bottom: 1.5rem;
+}
+
+.name {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 5vw, 3.2rem);
+  font-weight: 600;
+  font-style: italic;
+}
+
+.ampersand {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 2rem;
+  color: var(--gold-light);
+}
+
+.hero-date {
+  font-size: 1rem;
+  letter-spacing: 0.15em;
+  opacity: 0.9;
+  margin-bottom: 3rem;
+}
+
+.scroll-btn {
+  display: inline-block;
+  width: 30px;
+  height: 50px;
+  border: 2px solid var(--gold-light);
+  border-radius: 20px;
+  position: relative;
+  transition: border-color 0.3s;
+}
+
+.scroll-btn:hover {
+  border-color: var(--white);
+}
+
+.scroll-btn span {
+  position: absolute;
+  top: 8px;
+  left: 50%;
+  transform: translateX(-50%);
+  width: 6px;
+  height: 6px;
+  background: var(--gold-light);
+  border-radius: 50%;
+  animation: scroll 2s infinite;
+}
+
+@keyframes scroll {
+  0%, 100% { top: 8px; opacity: 1; }
+  50% { top: 28px; opacity: 0.3; }
+}
+
+/* Sections */
+.section {
+  padding: 5rem 1.5rem;
+}
+
+.container {
+  max-width: 900px;
+  margin: 0 auto;
+}
+
+.section-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2rem, 4vw, 2.8rem);
+  font-weight: 400;
+  text-align: center;
+  color: var(--gold-dark);
+  margin-bottom: 2.5rem;
+  letter-spacing: 0.05em;
+}
+
+.ornament {
+  text-align: center;
+  font-size: 1.5rem;
+  color: var(--gold);
+  margin-bottom: 1rem;
+}
+
+/* Message card */
+.congrats {
+  background: var(--white);
+}
+
+.message-card {
+  background: var(--cream);
+  border: 1px solid var(--gold-light);
+  border-radius: 4px;
+  padding: 2.5rem 2rem;
+  box-shadow: 0 8px 40px var(--shadow);
+  position: relative;
+}
+
+.message-card::before,
+.message-card::after {
+  content: '';
+  position: absolute;
+  width: 40px;
+  height: 40px;
+  border: 2px solid var(--gold);
+}
+
+.message-card::before {
+  top: 12px;
+  left: 12px;
+  border-right: none;
+  border-bottom: none;
+}
+
+.message-card::after {
+  bottom: 12px;
+  right: 12px;
+  border-left: none;
+  border-top: none;
+}
+
+.greeting {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.5rem;
+  font-weight: 600;
+  color: var(--gold-dark);
+  margin-bottom: 1.5rem;
+}
+
+.message-card p {
+  margin-bottom: 1.2rem;
+  color: var(--text-light);
+  font-size: 1.05rem;
+}
+
+.signature {
+  font-family: 'Cormorant Garamond', serif;
+  font-style: italic;
+  font-size: 1.2rem;
+  color: var(--gold-dark);
+  text-align: right;
+  margin-top: 2rem;
+  margin-bottom: 0 !important;
+}
+
+/* Wishes grid */
+.wishes {
+  background: linear-gradient(180deg, var(--rose) 0%, var(--cream) 100%);
+}
+
+.wishes-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 1.5rem;
+}
+
+.wish-card {
+  background: var(--white);
+  padding: 2rem 1.5rem;
+  text-align: center;
+  border-radius: 4px;
+  box-shadow: 0 4px 20px var(--shadow);
+  transition: transform 0.3s, box-shadow 0.3s;
+}
+
+.wish-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 8px 30px var(--shadow);
+}
+
+.wish-icon {
+  font-size: 2.5rem;
+  margin-bottom: 1rem;
+}
+
+.wish-card h3 {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.4rem;
+  color: var(--gold-dark);
+  margin-bottom: 0.8rem;
+  font-weight: 600;
+}
+
+.wish-card p {
+  font-size: 0.95rem;
+  color: var(--text-light);
+  line-height: 1.6;
+}
+
+/* Poem */
+.poem {
+  background: var(--white);
+  padding-bottom: 6rem;
+}
+
+.poem-box {
+  text-align: center;
+  padding: 3rem 2rem;
+  background: linear-gradient(135deg, var(--gold-dark) 0%, var(--gold) 100%);
+  color: var(--white);
+  border-radius: 4px;
+  box-shadow: 0 10px 40px rgba(154, 123, 60, 0.3);
+}
+
+.poem-box .ornament {
+  color: var(--gold-light);
+  font-size: 2rem;
+  margin-bottom: 1.5rem;
+}
+
+.poem-box blockquote p {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(1.3rem, 3vw, 1.8rem);
+  font-style: italic;
+  line-height: 1.8;
+  margin-bottom: 0.3rem;
+}
+
+.poem-footer {
+  margin-top: 2rem;
+  font-size: 1.1rem;
+  letter-spacing: 0.1em;
+  color: var(--gold-light);
+}
+
+/* Footer */
+.footer {
+  background: var(--text);
+  color: var(--gold-light);
+  text-align: center;
+  padding: 2.5rem 1.5rem;
+}
+
+.footer-text {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.6rem;
+  margin-bottom: 0.5rem;
+}
+
+.footer-sub {
+  font-size: 0.95rem;
+  opacity: 0.85;
+}
+
+/* Fade-in animations */
+.fade-in {
+  opacity: 0;
+  transform: translateY(20px);
+  animation: fadeIn 1s ease forwards;
+}
+
+.delay-1 { animation-delay: 0.2s; }
+.delay-2 { animation-delay: 0.5s; }
+.delay-3 { animation-delay: 0.8s; }
+.delay-4 { animation-delay: 1.1s; }
+
+@keyframes fadeIn {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Scroll reveal */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.8s ease, transform 0.8s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Welcome overlay */
+.welcome-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 2000;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background:
+    linear-gradient(135deg, rgba(61, 50, 41, 0.88) 0%, rgba(154, 123, 60, 0.75) 100%),
+    url('https://images.unsplash.com/photo-1519741497674-611481863552?w=1920&q=80') center/cover no-repeat;
+  transition: opacity 0.8s ease, visibility 0.8s ease;
+}
+
+.welcome-overlay.is-hidden {
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
+}
+
+.welcome-content {
+  text-align: center;
+  color: var(--white);
+  padding: 2rem;
+  animation: fadeIn 1.2s ease forwards;
+}
+
+.welcome-subtitle {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.3rem;
+  letter-spacing: 0.35em;
+  color: var(--gold-light);
+  margin-bottom: 1rem;
+}
+
+.welcome-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: clamp(2.2rem, 6vw, 3.5rem);
+  font-weight: 400;
+  margin-bottom: 1.5rem;
+}
+
+.welcome-song {
+  font-size: 0.95rem;
+  letter-spacing: 0.12em;
+  opacity: 0.9;
+  margin-bottom: 2.5rem;
+}
+
+.welcome-btn {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 500;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  padding: 1rem 2.5rem;
+  border: 2px solid var(--gold-light);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--gold-light);
+  cursor: pointer;
+  transition: background 0.3s, color 0.3s, transform 0.2s;
+}
+
+.welcome-btn:hover {
+  background: var(--gold-light);
+  color: var(--text);
+  transform: scale(1.05);
+}
+
+/* Music player */
+.youtube-player {
+  position: fixed;
+  width: 0;
+  height: 0;
+  overflow: hidden;
+  opacity: 0;
+  pointer-events: none;
+}
+
+.music-player {
+  position: fixed;
+  right: 1.5rem;
+  bottom: 1.5rem;
+  z-index: 1100;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  padding: 0.75rem 1rem 0.75rem 0.75rem;
+  background: rgba(61, 50, 41, 0.92);
+  border: 1px solid var(--gold);
+  border-radius: 999px;
+  box-shadow: 0 8px 32px rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+  max-width: calc(100vw - 2rem);
+}
+
+.music-toggle {
+  flex-shrink: 0;
+  width: 44px;
+  height: 44px;
+  border: none;
+  border-radius: 50%;
+  background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+  color: var(--white);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.music-toggle:hover {
+  transform: scale(1.05);
+  box-shadow: 0 4px 16px rgba(201, 169, 98, 0.45);
+}
+
+.music-icon {
+  font-size: 1.1rem;
+  line-height: 1;
+}
+
+.music-icon-pause {
+  display: none;
+  font-size: 0.85rem;
+  letter-spacing: -2px;
+}
+
+.music-player.is-playing .music-icon-play {
+  display: none;
+}
+
+.music-player.is-playing .music-icon-pause {
+  display: block;
+}
+
+.music-player.is-playing .music-toggle {
+  animation: pulse 2s ease-in-out infinite;
+}
+
+@keyframes pulse {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(201, 169, 98, 0.4); }
+  50% { box-shadow: 0 0 0 10px rgba(201, 169, 98, 0); }
+}
+
+.music-info {
+  min-width: 0;
+  padding-right: 0.25rem;
+}
+
+.music-title {
+  font-family: 'Cormorant Garamond', serif;
+  font-size: 1.05rem;
+  color: var(--gold-light);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.music-artist {
+  font-size: 0.7rem;
+  color: rgba(232, 213, 163, 0.75);
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .message-card {
+    padding: 2rem 1.5rem;
+  }
+
+  .message-card::before,
+  .message-card::after {
+    width: 24px;
+    height: 24px;
+  }
+
+  .section {
+    padding: 3.5rem 1rem;
+  }
+
+  .music-player {
+    right: 1rem;
+    bottom: 1rem;
+    gap: 0.65rem;
+    padding: 0.6rem 0.85rem 0.6rem 0.6rem;
+  }
+
+  .music-artist {
+    display: none;
+  }
+}
